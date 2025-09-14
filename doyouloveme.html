@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="tvgirl.jpg">    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fad0c4);
+    overflow: hidden;
+    transition: all 1s ease;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .buttons {
+    position: relative;
+    display: flex;
+    gap: 20px;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  #yes {
+    background-color: #ff4081;
+    color: white;
+  }
+
+  #no {
+    background-color: #2196f3;
+    color: white;
+  }
+
+  #no:hover {
+    background-color: #1976d2;
+  }
+
+  .love-screen {
+    background: linear-gradient(120deg, #ff6a88, #ffb88c);
+    color: white;
+    font-size: 2.5rem;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+     nav{
+     position: fixed;
+    top: 20px;
+    left: 20px;
+    }
+    nav a{
+        text-decoration: none;
+    }
+    nav ul{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    nav li{
+        display: flex;
+        justify-content: center;
+        gap: 100px;
+    }
+    nav p {
+        margin-top: 10%;
+      font-weight: bold;
+      background: #ffcdd2;
+      padding: 8px 12px;
+      border-radius: 16px;
+      font-size: 45px;
+    }
+    nav p:hover{
+       box-shadow: 0 0 10px #ff4081, 0 0 20px #ff80ab, 0 0 30px #f50057;
+      transform: scale(1.2);
+      background-color: #1b73d8d7;
+       animation: glowPulse 1.5s infinite;
+    }
+    @keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 5px #ff4081, 0 0 10px #ff80ab, 0 0 15px #f50057;
+  }
+  50% {
+    box-shadow: 0 0 20px #ff4081, 0 0 40px #ff80ab, 0 0 60px #f50057;
+  }
+  100% {
+    box-shadow: 0 0 5px #4053ff, 0 0 10px #110677, 0 0 15px #0524af;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>Do you love me? 💖</h1>
+<div class="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+  const body = document.body;
+  let hoverCount = 0;
+
+  noBtn.addEventListener('mouseenter', () => {
+    hoverCount++;
+
+    if (hoverCount >= 5) {
+      body.className = '';
+      body.innerHTML = '<h1>😅 Why are you trying to pick "No" so badly? 💖</h1>';
+      return;
+    }
+
+    // Move "No" slightly around "Yes" button
+    const offsetX = (Math.random() * 100) - 50; // -50 to +50 px
+    const offsetY = (Math.random() * 30) - 15;  // -15 to +15 px
+
+    noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  });
+
+  yesBtn.addEventListener('click', () => {
+    body.classList.add('love-screen');
+    body.innerHTML = '<h1>💗 I knew you loved me! 💗</h1>';
+
+    // Floating hearts
+    for (let i = 0; i < 50; i++) {
+      const heart = document.createElement('div');
+      heart.textContent = '💖';
+      heart.style.position = 'absolute';
+      heart.style.fontSize = `${Math.random()*30 + 20}px`;
+      heart.style.left = `${Math.random()*100}%`;
+      heart.style.top = `${Math.random()*100}%`;
+      heart.style.opacity = Math.random();
+      heart.style.transition = `all ${Math.random()*3 + 2}s ease-in-out`;
+      body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.style.top = '-50px';
+        heart.style.opacity = 0;
+      }, 100);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  });
+</script>
+<nav>
+    <ul>
+        <li>
+            <p><a href="index.html" >Back</a></p>
+                       
+        </li>
+    </ul>
+</nav>
+
+</body>
+</html>

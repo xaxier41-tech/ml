@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="tvgirl.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart💙💗</title>
+</head>
+<style>
+    body {
+    margin: 0;
+    height: 50vh;
+    background: linear-gradient(67deg, rgb(5, 1, 209), rgb(129, 12, 114), rgb(225, 96, 236));
+    background-size: 600% 600%;
+    animation: moveBg 20s ease infinite; /* slower, smoother animation */
+    font-family: Arial, sans-serif;
+    }
+    @keyframes moveBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+    }
+    nav{
+     position: fixed;
+    top: 20px;
+    left: 20px;
+    }
+    nav a{
+        text-decoration: none;
+    }
+    nav ul{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    nav li{
+        display: flex;
+        justify-content: center;
+        gap: 100px;
+    }
+    nav p {
+        margin-top: 10%;
+      font-weight: bold;
+      background: #ffcdd2;
+      padding: 8px 12px;
+      border-radius: 16px;
+      font-size: 45px;
+    }
+    nav p:hover{
+       box-shadow: 0 0 10px #ff4081, 0 0 20px #ff80ab, 0 0 30px #f50057;
+      transform: scale(1.2);
+      background-color: #1b73d8d7;
+       animation: glowPulse 1.5s infinite;
+    }
+    @keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 5px #ff4081, 0 0 10px #ff80ab, 0 0 15px #f50057;
+  }
+  50% {
+    box-shadow: 0 0 20px #ff4081, 0 0 40px #ff80ab, 0 0 60px #f50057;
+  }
+  100% {
+    box-shadow: 0 0 5px #4053ff, 0 0 10px #110677, 0 0 15px #0524af;
+  }
+}
+p{
+    text-align: justify;
+    font-size: 30px;
+    max-width: 500px;
+    margin: 20px auto;
+    padding-top: 8%;
+}
+.heart-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* SVG Heart animation */
+svg {
+  width: 300px;
+  height: 200px;
+}
+
+path {
+  fill: red;
+  stroke: darkred;
+  stroke-width: 2;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawHeart 2s forwards, pulse 1s 2s infinite alternate;
+  
+}
+
+@keyframes drawHeart {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2); }
+}
+
+</style>    
+<body>
+<p>💗 You are my world, my heart, my everything. Every moment I think about you and I just feel so grateful to have you in my life. You make my heart smile 💙</p>
+
+
+<nav>
+    <ul>
+        <li>
+            <p><a href="index.html" >Back</a></p>
+                       
+        </li>
+    </ul>
+</nav>    
+<div class="heart-container">
+  <svg viewBox="0 0 32 29.6">
+    <path d="M23.6,0c-2.5,0-4.8,1.5-5.6,3.7C16.2,1.5,13.9,0,11.4,0C7,0,3.5,3.5,3.5,8c0,4.4,4.1,8.7,10.3,14.5
+      c0.5,0.5,1.3,0.5,1.8,0C25.4,16.7,29.5,12.4,29.5,8C29.5,3.5,26,0,23.6,0z"/>
+  </svg>
+</body>
+</html>
